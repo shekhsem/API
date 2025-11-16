@@ -1,0 +1,506 @@
+{
+	"info": {
+		"_postman_id": "d972654e-eba8-4580-b209-6d9c05345456",
+		"name": "Shopping List Backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27635175"
+	},
+	"item": [
+		{
+			"name": "List",
+			"item": [
+				{
+					"name": "listCreate",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Role ListOwner"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"My Groceries\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/list/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"list",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "listList",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Role ListMember"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/list/list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"list",
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "listGet",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Role ListMember"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/list/get?id=123",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"list",
+								"get"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "123"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "listUpdate",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Role ListOwner"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"123\",\n  \"name\": \"Updated name\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/list/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"list",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "listArchive",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Role ListOwner"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"123\",\n  \"archived\": true\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/list/archive",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"list",
+								"archive"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "listDelete",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Role ListOwner"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/list/delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"list",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Member",
+			"item": [
+				{
+					"name": "memberList",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Role ListOwner"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/member/list?listId=123",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"member",
+								"list"
+							],
+							"query": [
+								{
+									"key": "listId",
+									"value": "123"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "memberInvite",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Role ListOwner"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"listId\": \"123\",\n  \"userId\": \"456\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/member/invite",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"member",
+								"invite"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "memberRemove",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Role ListOwner"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"listId\": \"123\",\n  \"userId\": \"456\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/member/remove",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"member",
+								"remove"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "memberLeave",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Role ListMember"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"listId\": \"123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/member/leave",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"member",
+								"leave"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Item",
+			"item": [
+				{
+					"name": "itemAdd",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Role ListMember"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"listId\": \"123\",\n  \"name\": \"Milk\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/item/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"item",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "itemList",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Role ListMember"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/item/list?listId=123",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"item",
+								"list"
+							],
+							"query": [
+								{
+									"key": "listId",
+									"value": "123"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "itemEdit",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Role ListMember"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"listId\": \"123\",\n  \"itemId\": \"789\",\n  \"name\": \"Bread\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/item/edit",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"item",
+								"edit"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "itemDone",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Role ListMember"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"listId\": \"123\",\n  \"itemId\": \"789\",\n  \"done\": true\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/item/done",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"item",
+								"done"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "itemRemove",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Role ListMember"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"listId\": \"123\",\n  \"itemId\": \"789\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/item/remove",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"item",
+								"remove"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
